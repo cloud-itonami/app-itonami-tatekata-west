@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tatekata-west
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tatekatawestconstructionorchestration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tatekata-west")
+  (:iri-base "https://itonami.cloud/ns/tatekata-west-construction-orchestration#")
+
+  (class :tatekata-west-construction-orchestration/ConstructionPhaseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/phaseName :tatekata-west-construction-orchestration/stateMachineState :tatekata-west-construction-orchestration/startedAt :tatekata-west-construction-orchestration/completedAt :tatekata-west-construction-orchestration/isGatePassed])
+    (:invariant "A phase cannot advance unless all constitutional gates (open firmware, IPFS-pinned evidence, multi-robot witness quorum, deterministic traje")
+    (:meaning "Constitutional gate enforcement for construction phase transitions"))
+
+  (class :tatekata-west-construction-orchestration/MaterialAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/materialName :tatekata-west-construction-orchestration/ipfsPin :tatekata-west-construction-orchestration/isCompliant :tatekata-west-construction-orchestration/attestedAt :tatekata-west-construction-orchestration/quantity])
+    (:invariant "Safety incidents and site attestations require a minimum quorum of independent robot witnesses to be valid.")
+    (:meaning "Multi-robot witness verification for safety and attestation events"))
+
+  (class :tatekata-west-construction-orchestration/SafetyIncidentReport
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/incidentType :tatekata-west-construction-orchestration/witnessQuorumMet :tatekata-west-construction-orchestration/reportedAt :tatekata-west-construction-orchestration/isResolved :tatekata-west-construction-orchestration/severityScore])
+    (:invariant "No settlement or outward-facing action may execute without explicit member-held key consent binding.")
+    (:meaning "Outward action authorization gating"))
+
+  (class :tatekata-west-construction-orchestration/SettlementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/settlementAmount :tatekata-west-construction-orchestration/isConsentBound :tatekata-west-construction-orchestration/settledAt :tatekata-west-construction-orchestration/memberKeyVerified :tatekata-west-construction-orchestration/phaseReference])
+    (:invariant "All inference operations within the ontology must route through the Murakumo-only inference pipeline; no external model substitution is perm")
+    (:meaning "Inference pipeline constraint"))
+
+  (class :tatekata-west-construction-orchestration/SiteAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/siteLocation :tatekata-west-construction-orchestration/isFirmwareOpen :tatekata-west-construction-orchestration/trajectoryDeterministic :tatekata-west-construction-orchestration/attestedAt :tatekata-west-construction-orchestration/robotCount])
+    (:invariant "All material attestations and site attestations must reference IPFS-pinned evidence hashes; unpinned evidence is rejected.")
+    (:meaning "Site evidence integrity preservation"))
+
+  (class :tatekata-west-construction-orchestration/ConstructionProgressRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-west-construction-orchestration/DomainGovernedArtifact])
+    (:primary-key :tatekata-west-construction-orchestration/entityId)
+    (:required [:tatekata-west-construction-orchestration/entityId :tatekata-west-construction-orchestration/overallCompletionPercent :tatekata-west-construction-orchestration/lastUpdated :tatekata-west-construction-orchestration/isMurakumoInference :tatekata-west-construction-orchestration/activePhaseCount :tatekata-west-construction-orchestration/blockerCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Aggregated progress tracking across all construction phases with Murakumo-only inference constraints."))
+
+  (relation :tatekata-west-construction-orchestration/phaseHasMaterialAttestation
+    (:from :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:to :tatekata-west-construction-orchestration/MaterialAttestation)
+    (:foreign-key :tatekata-west-construction-orchestration/entityId))
+
+  (relation :tatekata-west-construction-orchestration/phaseHasSafetyIncident
+    (:from :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:to :tatekata-west-construction-orchestration/SafetyIncidentReport)
+    (:foreign-key :tatekata-west-construction-orchestration/entityId))
+
+  (relation :tatekata-west-construction-orchestration/phaseHasSettlement
+    (:from :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:to :tatekata-west-construction-orchestration/SettlementRecord)
+    (:foreign-key :tatekata-west-construction-orchestration/entityId))
+
+  (relation :tatekata-west-construction-orchestration/siteAttestationCoversPhase
+    (:from :tatekata-west-construction-orchestration/SiteAttestation)
+    (:to :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:foreign-key :tatekata-west-construction-orchestration/entityId))
+
+  (relation :tatekata-west-construction-orchestration/progressRecordTracksPhase
+    (:from :tatekata-west-construction-orchestration/ConstructionProgressRecord)
+    (:to :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:foreign-key :tatekata-west-construction-orchestration/entityId))
+
+  (action :tatekata-west-construction-orchestration/advance-phase-state
+    (:target :tatekata-west-construction-orchestration/ConstructionPhaseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a construction phase record to its next state machine state, validating constitutional gates before commit."))
+
+  (action :tatekata-west-construction-orchestration/file-material-attestation
+    (:target :tatekata-west-construction-orchestration/MaterialAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check."))
+
+  (action :tatekata-west-construction-orchestration/log-safety-incident
+    (:target :tatekata-west-construction-orchestration/SafetyIncidentReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new safety incident with multi-robot witness quorum verification and severity scoring."))
+
+  (action :tatekata-west-construction-orchestration/execute-settlement
+    (:target :tatekata-west-construction-orchestration/SettlementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Process a financial settlement with member-held key verification and consent-bound outward action gating."))
+
+  (action :tatekata-west-construction-orchestration/certify-site-attestation
+    (:target :tatekata-west-construction-orchestration/SiteAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence."))
+
+  (action :tatekata-west-construction-orchestration/refresh-progress-rollup
+    (:target :tatekata-west-construction-orchestration/ConstructionProgressRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculate aggregate completion metrics across all active phases using Murakumo-only inference."))
+
+)
