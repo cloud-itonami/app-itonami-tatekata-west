@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-phase-state": {
       "apiName": "advance-phase-state",
-      "description": "Transition a construction phase record to its next state machine state, validating constitutional gates before commit.",
+      "description": "Transitions a construction phase record to its next state in the state machine, enforcing constitutional gate checks and robot witness quorum.",
       "displayName": "Advance Phase State",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,12 +118,12 @@
             }
           }
         },
-        "isGatePassed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsGatePassed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -127,6 +136,33 @@
           "required": true,
           "typeClasses": []
         },
+        "phaseState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhaseState",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "robotWitnessCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RobotWitnessCount",
+          "required": false,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
@@ -136,13 +172,13 @@
           "required": true,
           "typeClasses": []
         },
-        "stateMachineState": {
+        "trajectoryDeterministic": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "StateMachineState",
-          "required": true,
+          "displayName": "TrajectoryDeterministic",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "certify-site-attestation": {
       "apiName": "certify-site-attestation",
-      "description": "Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence.",
+      "description": "Certifies a site attestation by verifying open firmware compliance, multi-robot witness quorum, and member-held key signatures.",
       "displayName": "Certify Site Attestation",
       "operations": [
         {
@@ -178,12 +214,21 @@
         }
       ],
       "parameters": {
-        "attestedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "CertifiedAt",
           "required": false,
           "typeClasses": []
         },
@@ -276,39 +321,39 @@
             }
           }
         },
-        "isFirmwareOpen": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFirmwareOpen",
-          "required": true,
-          "typeClasses": []
-        },
-        "robotCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RobotCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "siteLocation": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SiteLocation",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "trajectoryDeterministic": {
+        "openFirmwareVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "TrajectoryDeterministic",
+          "displayName": "OpenFirmwareVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "siteIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SiteIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -329,6 +374,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "witnessQuorumMet": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "WitnessQuorumMet",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.certify-site-attestation",
@@ -336,7 +390,7 @@
     },
     "execute-settlement": {
       "apiName": "execute-settlement",
-      "description": "Process a financial settlement with member-held key verification and consent-bound outward action gating.",
+      "description": "Executes a financial settlement gated by Murakumo-only inference verification and consent-bound outward action authorization.",
       "displayName": "Execute Settlement",
       "operations": [
         {
@@ -345,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentBound": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConsentBound",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,30 +506,39 @@
             }
           }
         },
-        "isConsentBound": {
+        "murakumoInferenceVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConsentBound",
-          "required": true,
-          "typeClasses": []
-        },
-        "memberKeyVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "MemberKeyVerified",
+          "displayName": "MurakumoInferenceVerified",
           "required": false,
           "typeClasses": []
         },
-        "phaseReference": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseReference",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedPhase",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "file-material-attestation": {
       "apiName": "file-material-attestation",
-      "description": "Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check.",
+      "description": "Files a material sourcing attestation with IPFS-pinned site evidence and member-held key signature binding.",
       "displayName": "File Material Attestation",
       "operations": [
         {
@@ -518,6 +599,15 @@
           },
           "description": "",
           "displayName": "AttestedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -619,15 +709,6 @@
           "required": true,
           "typeClasses": []
         },
-        "isCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompliant",
-          "required": true,
-          "typeClasses": []
-        },
         "materialName": {
           "dataType": {
             "type": "string"
@@ -637,12 +718,39 @@
           "required": true,
           "typeClasses": []
         },
-        "quantity": {
+        "memberKeyFingerprint": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Quantity",
+          "displayName": "MemberKeyFingerprint",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcingAuditPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SourcingAuditPassed",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +778,7 @@
     },
     "log-safety-incident": {
       "apiName": "log-safety-incident",
-      "description": "Record a new safety incident with multi-robot witness quorum verification and severity scoring.",
+      "description": "Logs a safety incident during construction operations, triggering the constitutional safety audit gate.",
       "displayName": "Log Safety Incident",
       "operations": [
         {
@@ -679,6 +787,24 @@
         }
       ],
       "parameters": {
+        "affectedPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AffectedPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,12 +903,12 @@
           "required": true,
           "typeClasses": []
         },
-        "isResolved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -795,12 +921,30 @@
           "required": true,
           "typeClasses": []
         },
-        "severityScore": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityScore",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "safetyAuditTriggered": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SafetyAuditTriggered",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": false,
           "typeClasses": []
         },
@@ -821,15 +965,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "witnessQuorumMet": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "WitnessQuorumMet",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.log-safety-incident",
@@ -837,7 +972,7 @@
     },
     "refresh-progress-rollup": {
       "apiName": "refresh-progress-rollup",
-      "description": "Recalculate aggregate completion metrics across all active phases using Murakumo-only inference.",
+      "description": "Recalculates the aggregate progress rollup across all construction phases and updates the integrity digest.",
       "displayName": "Refresh Progress Rollup",
       "operations": [
         {
@@ -852,15 +987,15 @@
           },
           "description": "",
           "displayName": "ActivePhaseCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "blockerCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BlockerCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -953,22 +1088,22 @@
             }
           }
         },
-        "isMurakumoInference": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsMurakumoInference",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastUpdated": {
+        "lastRefreshedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastRefreshedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "overallCompletionPercent": {
@@ -978,6 +1113,24 @@
           "description": "",
           "displayName": "OverallCompletionPercent",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rollupDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RollupDigest",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1005,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tatekata-west under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConstructionPhaseRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1123,6 +1268,14 @@
         }
       },
       "linkTypes": [
+        {
+          "apiName": "progressRecords",
+          "cardinality": "MANY",
+          "displayName": "progressRecords",
+          "linkTypeRid": "ri.ConstructionPhaseRecord.phase-has-progress.ConstructionProgressRecord",
+          "objectTypeApiName": "ConstructionProgressRecord",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "materialAttestations",
           "cardinality": "MANY",
@@ -1132,17 +1285,17 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "safetyIncidents",
+          "apiName": "safetyIncidentReports",
           "cardinality": "MANY",
-          "displayName": "safetyIncidents",
+          "displayName": "safetyIncidentReports",
           "linkTypeRid": "ri.ConstructionPhaseRecord.phase-has-safety-incident.SafetyIncidentReport",
           "objectTypeApiName": "SafetyIncidentReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "settlements",
+          "apiName": "settlementRecords",
           "cardinality": "MANY",
-          "displayName": "settlements",
+          "displayName": "settlementRecords",
           "linkTypeRid": "ri.ConstructionPhaseRecord.phase-has-settlement.SettlementRecord",
           "objectTypeApiName": "SettlementRecord",
           "status": "ACTIVE"
@@ -1157,12 +1310,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "progressRecord",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "progressRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConstructionProgressRecord.progress-record-tracks-phase.ConstructionPhaseRecord",
-          "objectTypeApiName": "ConstructionProgressRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatekata-west-construction-orchestration-to-repository-anchor.ConstructionPhaseRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatekata-west-construction-orchestration-to-canonical-parent.ConstructionPhaseRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1170,7 +1332,7 @@
         "aliases": [],
         "apiName": "ConstructionPhaseRecord",
         "datasources": [],
-        "description": "Tracks a discrete construction phase (foundation excavation, structural assembly, MEP installation, commissioning, finishing handoff) with state machine transitions and cell config",
+        "description": "Tracks a single construction phase (foundation excavation, structural assembly, MEP installation, commissioning, finishing handoff) through its state machine lifecycle.",
         "displayName": "Construction Phase Record",
         "icon": {
           "color": "#2D72D2",
@@ -1180,6 +1342,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstructionPhaseRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1252,12 +1426,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGatePassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsGatePassed",
-            "rid": "ri.ConstructionPhaseRecord.isGatePassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstructionPhaseRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1276,6 +1450,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "phaseState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhaseState",
+            "rid": "ri.ConstructionPhaseRecord.phaseState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstructionPhaseRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "robotWitnessCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RobotWitnessCount",
+            "rid": "ri.ConstructionPhaseRecord.robotWitnessCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1288,12 +1498,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachineState": {
+          "trajectoryDeterministic": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "StateMachineState",
-            "rid": "ri.ConstructionPhaseRecord.stateMachineState",
+            "displayName": "TrajectoryDeterministic",
+            "rid": "ri.ConstructionPhaseRecord.trajectoryDeterministic",
             "status": {
               "type": "active"
             },
@@ -1334,7 +1544,7 @@
     "ConstructionProgressRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1343,10 +1553,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedPhases",
-          "cardinality": "MANY",
-          "displayName": "trackedPhases",
-          "linkTypeRid": "ri.ConstructionProgressRecord.progress-record-tracks-phase.ConstructionPhaseRecord",
+          "apiName": "phaseRecord",
+          "cardinality": "ONE",
+          "displayName": "phaseRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConstructionPhaseRecord.phase-has-progress.ConstructionProgressRecord",
           "objectTypeApiName": "ConstructionPhaseRecord",
           "status": "ACTIVE"
         }
@@ -1355,7 +1566,7 @@
         "aliases": [],
         "apiName": "ConstructionProgressRecord",
         "datasources": [],
-        "description": "Aggregated progress tracking across all construction phases with Murakumo-only inference constraints.",
+        "description": "Aggregated progress rollup across all construction phases, refreshed by the refreshProgressRollup action.",
         "displayName": "Construction Progress Record",
         "icon": {
           "color": "#2D72D2",
@@ -1377,12 +1588,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blockerCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BlockerCount",
-            "rid": "ri.ConstructionProgressRecord.blockerCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstructionProgressRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1449,24 +1660,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMurakumoInference": {
+          "lastRefreshedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsMurakumoInference",
-            "rid": "ri.ConstructionProgressRecord.isMurakumoInference",
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.ConstructionProgressRecord.lastRefreshedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.ConstructionProgressRecord.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstructionProgressRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1479,6 +1690,30 @@
             },
             "displayName": "OverallCompletionPercent",
             "rid": "ri.ConstructionProgressRecord.overallCompletionPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstructionProgressRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rollupDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RollupDigest",
+            "rid": "ri.ConstructionProgressRecord.rollupDigest",
             "status": {
               "type": "active"
             },
@@ -1519,7 +1754,7 @@
     "MaterialAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1541,7 +1776,7 @@
         "aliases": [],
         "apiName": "MaterialAttestation",
         "datasources": [],
-        "description": "Sourcing audit record for construction materials including provenance, compliance, and IPFS-pinned evidence.",
+        "description": "Sourcing audit record for construction materials, binding IPFS-pinned evidence and member-held key signatures.",
         "displayName": "Material Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1557,6 +1792,18 @@
             },
             "displayName": "AttestedAt",
             "rid": "ri.MaterialAttestation.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1635,18 +1882,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCompliant",
-            "rid": "ri.MaterialAttestation.isCompliant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "materialName": {
             "dataType": {
               "type": "string"
@@ -1659,12 +1894,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quantity": {
+          "memberKeyFingerprint": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Quantity",
-            "rid": "ri.MaterialAttestation.quantity",
+            "displayName": "MemberKeyFingerprint",
+            "rid": "ri.MaterialAttestation.memberKeyFingerprint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcingAuditPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SourcingAuditPassed",
+            "rid": "ri.MaterialAttestation.sourcingAuditPassed",
             "status": {
               "type": "active"
             },
@@ -1705,7 +1976,7 @@
     "SafetyIncidentReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1727,7 +1998,7 @@
         "aliases": [],
         "apiName": "SafetyIncidentReport",
         "datasources": [],
-        "description": "Record of safety events during construction with witness quorum verification and resolution tracking.",
+        "description": "Record of a safety incident logged during construction, triggering constitutional safety audit gates.",
         "displayName": "Safety Incident Report",
         "icon": {
           "color": "#2D72D2",
@@ -1737,6 +2008,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "affectedPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AffectedPhase",
+            "rid": "ri.SafetyIncidentReport.affectedPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyIncidentReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1809,12 +2104,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.SafetyIncidentReport.isResolved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyIncidentReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1833,12 +2128,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SeverityScore",
-            "rid": "ri.SafetyIncidentReport.severityScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyIncidentReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safetyAuditTriggered": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SafetyAuditTriggered",
+            "rid": "ri.SafetyIncidentReport.safetyAuditTriggered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.SafetyIncidentReport.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1868,18 +2187,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "witnessQuorumMet": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WitnessQuorumMet",
-            "rid": "ri.SafetyIncidentReport.witnessQuorumMet",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SafetyIncidentReport",
@@ -1891,7 +2198,7 @@
     "SettlementRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1913,7 +2220,7 @@
         "aliases": [],
         "apiName": "SettlementRecord",
         "datasources": [],
-        "description": "Financial settlement record for construction work including commissioning handoff and member-held key verification.",
+        "description": "Financial settlement record for a construction phase, gated by Murakumo-only inference and consent-bound outward actions.",
         "displayName": "Settlement Record",
         "icon": {
           "color": "#2D72D2",
@@ -1923,6 +2230,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SettlementRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentBound": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConsentBound",
+            "rid": "ri.SettlementRecord.consentBound",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1983,36 +2314,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConsentBound": {
+          "murakumoInferenceVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConsentBound",
-            "rid": "ri.SettlementRecord.isConsentBound",
+            "displayName": "MurakumoInferenceVerified",
+            "rid": "ri.SettlementRecord.murakumoInferenceVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberKeyVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "MemberKeyVerified",
-            "rid": "ri.SettlementRecord.memberKeyVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseReference": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseReference",
-            "rid": "ri.SettlementRecord.phaseReference",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SettlementRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedPhase",
+            "rid": "ri.SettlementRecord.relatedPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SettlementRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2077,7 +2420,7 @@
     "SiteAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2098,7 +2441,7 @@
         "aliases": [],
         "apiName": "SiteAttestation",
         "datasources": [],
-        "description": "On-site verification record including deterministic trajectory validation and open firmware compliance.",
+        "description": "Site-level attestation binding open firmware, multi-robot witness quorum, and constitutional gate compliance.",
         "displayName": "Site Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -2108,12 +2451,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestedAt": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SiteAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestedAt",
-            "rid": "ri.SiteAttestation.attestedAt",
+            "displayName": "CertifiedAt",
+            "rid": "ri.SiteAttestation.certifiedAt",
             "status": {
               "type": "active"
             },
@@ -2180,48 +2535,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFirmwareOpen": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFirmwareOpen",
-            "rid": "ri.SiteAttestation.isFirmwareOpen",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "robotCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RobotCount",
-            "rid": "ri.SiteAttestation.robotCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siteLocation": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SiteLocation",
-            "rid": "ri.SiteAttestation.siteLocation",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SiteAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trajectoryDeterministic": {
+          "openFirmwareVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "TrajectoryDeterministic",
-            "rid": "ri.SiteAttestation.trajectoryDeterministic",
+            "displayName": "OpenFirmwareVerified",
+            "rid": "ri.SiteAttestation.openFirmwareVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SiteAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "siteIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SiteIdentifier",
+            "rid": "ri.SiteAttestation.siteIdentifier",
             "status": {
               "type": "active"
             },
@@ -2251,6 +2606,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "witnessQuorumMet": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WitnessQuorumMet",
+            "rid": "ri.SiteAttestation.witnessQuorumMet",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SiteAttestation",
@@ -2258,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tatekataWestConstructionOrchestrationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tatekataWestConstructionOrchestrationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatekata-west-construction-orchestration-to-repository-anchor.ConstructionPhaseRecord",
+          "objectTypeApiName": "ConstructionPhaseRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tatekataWestConstructionOrchestrationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tatekataWestConstructionOrchestrationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatekata-west-construction-orchestration-to-canonical-parent.ConstructionPhaseRecord",
+          "objectTypeApiName": "ConstructionPhaseRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTatekataWest",
-    "description": "Ontology for civil and MEP construction robotics orchestration across foundation, structural, MEP, commissioning, and finishing phases with constitutional safety gates and multi-robot witness quorum.",
+    "description": "Ontology for civil and MEP construction robotics orchestration across foundation, structural, MEP, commissioning, and finishing phases with constitutional safety, sourcing, and witness-quorum gates.",
     "displayName": "Tatekata West Construction Orchestration",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tatekata-west-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

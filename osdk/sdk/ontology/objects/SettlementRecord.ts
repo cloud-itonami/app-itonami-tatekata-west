@@ -17,14 +17,17 @@ import type {
 
 export namespace SettlementRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'consentBound'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConsentBound'
-    | 'memberKeyVerified'
-    | 'phaseReference'
+    | 'murakumoInferenceVerified'
+    | 'ontologyVerificationState'
+    | 'relatedPhase'
+    | 'repositoryAnchorId'
     | 'settledAt'
     | 'settlementAmount'
     | 'updatedAt'
@@ -35,6 +38,18 @@ export namespace SettlementRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentBound'
+     */
+    readonly consentBound: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +83,27 @@ export namespace SettlementRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsentBound'
+     *   display name: 'MurakumoInferenceVerified'
      */
-    readonly isConsentBound: $PropType['boolean'] | undefined;
+    readonly murakumoInferenceVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberKeyVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberKeyVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseReference'
+     *   display name: 'RelatedPhase'
      */
-    readonly phaseReference: $PropType['string'] | undefined;
+    readonly relatedPhase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     strictProps: SettlementRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SettlementRecord';
-    description: 'Financial settlement record for construction work including commissioning handoff and member-held key verification.';
+    description: 'Financial settlement record for a construction phase, gated by Murakumo-only inference and consent-bound outward actions.';
     displayName: 'Settlement Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       phaseRecord: $ObjectMetadata.Link<ConstructionPhaseRecord, false>;
@@ -158,6 +179,18 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentBound'
+       */
+      consentBound: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +224,27 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsentBound'
+       *   display name: 'MurakumoInferenceVerified'
        */
-      isConsentBound: $PropertyDef<'boolean', 'nullable', 'single'>;
+      murakumoInferenceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberKeyVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      memberKeyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseReference'
+       *   display name: 'RelatedPhase'
        */
-      phaseReference: $PropertyDef<'string', 'nullable', 'single'>;
+      relatedPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

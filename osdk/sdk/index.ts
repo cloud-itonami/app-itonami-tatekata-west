@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConstructionPhaseRecord,
   ConstructionProgressRecord,
+  RepositoryAnchor,
   MaterialAttestation,
+  SekaiShushuDomain,
   SafetyIncidentReport,
   SettlementRecord,
   SiteAttestation,

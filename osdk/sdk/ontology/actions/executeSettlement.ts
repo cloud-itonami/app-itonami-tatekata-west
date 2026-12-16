@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeSettlement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    consentBound: {
+      displayName: 'ConsentBound';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +53,26 @@ export namespace executeSettlement {
       nullable: false;
       type: 'string';
     };
-    isConsentBound: {
-      displayName: 'IsConsentBound';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    memberKeyVerified: {
-      displayName: 'MemberKeyVerified';
+    murakumoInferenceVerified: {
+      displayName: 'MurakumoInferenceVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    phaseReference: {
-      displayName: 'PhaseReference';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    relatedPhase: {
+      displayName: 'RelatedPhase';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,9 +104,13 @@ export namespace executeSettlement {
   };
 
   /**
-   * Process a financial settlement with member-held key verification and consent-bound outward action gating.
+   * Executes a financial settlement gated by Murakumo-only inference verification and consent-bound outward action authorization.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentBound: ActionParam.PrimitiveType<'boolean'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,11 +121,13 @@ export namespace executeSettlement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConsentBound: ActionParam.PrimitiveType<'boolean'>;
+    readonly murakumoInferenceVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly memberKeyVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly relatedPhase?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly settledAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +141,7 @@ export namespace executeSettlement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Process a financial settlement with member-held key verification and consent-bound outward action gating.
+     * Executes a financial settlement gated by Murakumo-only inference verification and consent-bound outward action authorization.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeSettlement.Params,
@@ -132,20 +156,23 @@ export namespace executeSettlement {
 }
 
 /**
- * Process a financial settlement with member-held key verification and consent-bound outward action gating.
+ * Executes a financial settlement gated by Murakumo-only inference verification and consent-bound outward action authorization.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} consentBound
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isConsentBound
- * @param {ActionParam.PrimitiveType<"boolean">} [memberKeyVerified]
- * @param {ActionParam.PrimitiveType<"string">} [phaseReference]
+ * @param {ActionParam.PrimitiveType<"boolean">} [murakumoInferenceVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [relatedPhase]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} settledAt
  * @param {ActionParam.PrimitiveType<"double">} settlementAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace executeSettlement {
 export interface executeSettlement extends ActionDefinition<executeSettlement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeSettlement';
-    description: 'Process a financial settlement with member-held key verification and consent-bound outward action gating.';
+    description: 'Executes a financial settlement gated by Murakumo-only inference verification and consent-bound outward action authorization.';
     displayName: 'Execute Settlement';
     modifiedEntities: {
       SettlementRecord: {

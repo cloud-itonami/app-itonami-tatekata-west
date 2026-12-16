@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifySiteAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestedAt: {
-      displayName: 'AttestedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certifiedAt: {
+      displayName: 'CertifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -47,29 +53,29 @@ export namespace certifySiteAttestation {
       nullable: false;
       type: 'string';
     };
-    isFirmwareOpen: {
-      displayName: 'IsFirmwareOpen';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openFirmwareVerified: {
+      displayName: 'OpenFirmwareVerified';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    robotCount: {
-      displayName: 'RobotCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    siteLocation: {
-      displayName: 'SiteLocation';
+    siteIdentifier: {
+      displayName: 'SiteIdentifier';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    trajectoryDeterministic: {
-      displayName: 'TrajectoryDeterministic';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,13 +89,21 @@ export namespace certifySiteAttestation {
       nullable: false;
       type: 'string';
     };
+    witnessQuorumMet: {
+      displayName: 'WitnessQuorumMet';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence.
+   * Certifies a site attestation by verifying open firmware compliance, multi-robot witness quorum, and member-held key signatures.
    */
   export interface Params {
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +115,25 @@ export namespace certifySiteAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFirmwareOpen: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly openFirmwareVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly siteLocation: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trajectoryDeterministic: ActionParam.PrimitiveType<'boolean'>;
+    readonly siteIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly witnessQuorumMet: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence.
+     * Certifies a site attestation by verifying open firmware compliance, multi-robot witness quorum, and member-held key signatures.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifySiteAttestation.Params,
@@ -132,29 +148,31 @@ export namespace certifySiteAttestation {
 }
 
 /**
- * Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence.
+ * Certifies a site attestation by verifying open firmware compliance, multi-robot witness quorum, and member-held key signatures.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [certifiedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isFirmwareOpen
- * @param {ActionParam.PrimitiveType<"integer">} [robotCount]
- * @param {ActionParam.PrimitiveType<"string">} siteLocation
- * @param {ActionParam.PrimitiveType<"boolean">} trajectoryDeterministic
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} openFirmwareVerified
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} siteIdentifier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} witnessQuorumMet
  */
 export interface certifySiteAttestation extends ActionDefinition<certifySiteAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifySiteAttestation';
-    description: 'Create or update a site attestation verifying open firmware, deterministic trajectories, and robot presence.';
+    description: 'Certifies a site attestation by verifying open firmware compliance, multi-robot witness quorum, and member-held key signatures.';
     displayName: 'Certify Site Attestation';
     modifiedEntities: {
       SiteAttestation: {

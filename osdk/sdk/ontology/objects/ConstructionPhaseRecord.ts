@@ -1,11 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ConstructionProgressRecord } from './ConstructionProgressRecord.js';
 import type { MaterialAttestation } from './MaterialAttestation.js';
 import type { SafetyIncidentReport } from './SafetyIncidentReport.js';
 import type { SettlementRecord } from './SettlementRecord.js';
 import type { SiteAttestation } from './SiteAttestation.js';
-import type { ConstructionProgressRecord } from './ConstructionProgressRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,28 +23,40 @@ import type {
 
 export namespace ConstructionPhaseRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGatePassed'
+    | 'ontologyVerificationState'
     | 'phaseName'
+    | 'phaseState'
+    | 'repositoryAnchorId'
+    | 'robotWitnessCount'
     | 'startedAt'
-    | 'stateMachineState'
+    | 'trajectoryDeterministic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly materialAttestations: MaterialAttestation.ObjectSet;
-    readonly progressRecord: $SingleLinkAccessor<ConstructionProgressRecord>;
-    readonly safetyIncidents: SafetyIncidentReport.ObjectSet;
-    readonly settlements: SettlementRecord.ObjectSet;
+    readonly progressRecords: ConstructionProgressRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly safetyIncidentReports: SafetyIncidentReport.ObjectSet;
+    readonly settlementRecords: SettlementRecord.ObjectSet;
     readonly siteAttestation: $SingleLinkAccessor<SiteAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +96,9 @@ export namespace ConstructionPhaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsGatePassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGatePassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +108,33 @@ export namespace ConstructionPhaseRecord {
     /**
      *   property status: active
      *
+     *   display name: 'PhaseState'
+     */
+    readonly phaseState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RobotWitnessCount'
+     */
+    readonly robotWitnessCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineState'
+     *   display name: 'TrajectoryDeterministic'
      */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly trajectoryDeterministic: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +177,7 @@ export interface ConstructionPhaseRecord extends $ObjectTypeDefinition {
     strictProps: ConstructionPhaseRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstructionPhaseRecord';
-    description: 'Tracks a discrete construction phase (foundation excavation, structural assembly, MEP installation, commissioning, finishing handoff) with state machine transitions and cell config';
+    description: 'Tracks a single construction phase (foundation excavation, structural assembly, MEP installation, commissioning, finishing handoff) through its state machine lifecycle.';
     displayName: 'Construction Phase Record';
     icon: {
       type: 'blueprint';
@@ -154,22 +186,30 @@ export interface ConstructionPhaseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       materialAttestations: $ObjectMetadata.Link<MaterialAttestation, true>;
-      progressRecord: $ObjectMetadata.Link<ConstructionProgressRecord, false>;
-      safetyIncidents: $ObjectMetadata.Link<SafetyIncidentReport, true>;
-      settlements: $ObjectMetadata.Link<SettlementRecord, true>;
+      progressRecords: $ObjectMetadata.Link<ConstructionProgressRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      safetyIncidentReports: $ObjectMetadata.Link<SafetyIncidentReport, true>;
+      settlementRecords: $ObjectMetadata.Link<SettlementRecord, true>;
       siteAttestation: $ObjectMetadata.Link<SiteAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +249,9 @@ export interface ConstructionPhaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGatePassed'
+       *   display name: 'OntologyVerificationState'
        */
-      isGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +261,33 @@ export interface ConstructionPhaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'PhaseState'
+       */
+      phaseState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RobotWitnessCount'
+       */
+      robotWitnessCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineState'
+       *   display name: 'TrajectoryDeterministic'
        */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      trajectoryDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

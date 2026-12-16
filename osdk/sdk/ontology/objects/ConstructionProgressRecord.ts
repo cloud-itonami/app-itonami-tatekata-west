@@ -18,20 +18,22 @@ import type {
 export namespace ConstructionProgressRecord {
   export type PropertyKeys =
     | 'activePhaseCount'
-    | 'blockerCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMurakumoInference'
-    | 'lastUpdated'
+    | 'lastRefreshedAt'
+    | 'ontologyVerificationState'
     | 'overallCompletionPercent'
+    | 'repositoryAnchorId'
+    | 'rollupDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedPhases: ConstructionPhaseRecord.ObjectSet;
+    readonly phaseRecord: $SingleLinkAccessor<ConstructionPhaseRecord>;
   }
 
   export interface Props {
@@ -44,9 +46,9 @@ export namespace ConstructionProgressRecord {
     /**
      *   property status: active
      *
-     *   display name: 'BlockerCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockerCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace ConstructionProgressRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsMurakumoInference'
+     *   display name: 'LastRefreshedAt'
      */
-    readonly isMurakumoInference: $PropType['boolean'] | undefined;
+    readonly lastRefreshedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OverallCompletionPercent'
      */
     readonly overallCompletionPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RollupDigest'
+     */
+    readonly rollupDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ConstructionProgressRecord extends $ObjectTypeDefinition {
     strictProps: ConstructionProgressRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstructionProgressRecord';
-    description: 'Aggregated progress tracking across all construction phases with Murakumo-only inference constraints.';
+    description: 'Aggregated progress rollup across all construction phases, refreshed by the refreshProgressRollup action.';
     displayName: 'Construction Progress Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ConstructionProgressRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedPhases: $ObjectMetadata.Link<ConstructionPhaseRecord, true>;
+      phaseRecord: $ObjectMetadata.Link<ConstructionPhaseRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +181,9 @@ export interface ConstructionProgressRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlockerCount'
+       *   display name: 'CanonicalTargetId'
        */
-      blockerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface ConstructionProgressRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMurakumoInference'
+       *   display name: 'LastRefreshedAt'
        */
-      isMurakumoInference: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OverallCompletionPercent'
        */
       overallCompletionPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RollupDigest'
+       */
+      rollupDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
