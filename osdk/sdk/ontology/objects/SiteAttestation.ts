@@ -17,18 +17,20 @@ import type {
 
 export namespace SiteAttestation {
   export type PropertyKeys =
-    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'certifiedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFirmwareOpen'
-    | 'robotCount'
-    | 'siteLocation'
-    | 'trajectoryDeterministic'
+    | 'ontologyVerificationState'
+    | 'openFirmwareVerified'
+    | 'repositoryAnchorId'
+    | 'siteIdentifier'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'witnessQuorumMet';
 
   export interface Links {
     readonly coveredPhases: ConstructionPhaseRecord.ObjectSet;
@@ -38,9 +40,15 @@ export namespace SiteAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertifiedAt'
+     */
+    readonly certifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,27 @@ export namespace SiteAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsFirmwareOpen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFirmwareOpen: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotCount'
+     *   display name: 'OpenFirmwareVerified'
      */
-    readonly robotCount: $PropType['integer'] | undefined;
+    readonly openFirmwareVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteLocation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteLocation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryDeterministic'
+     *   display name: 'SiteIdentifier'
      */
-    readonly trajectoryDeterministic: $PropType['boolean'] | undefined;
+    readonly siteIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +115,12 @@ export namespace SiteAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WitnessQuorumMet'
+     */
+    readonly witnessQuorumMet: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface SiteAttestation extends $ObjectTypeDefinition {
     strictProps: SiteAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SiteAttestation';
-    description: 'On-site verification record including deterministic trajectory validation and open firmware compliance.';
+    description: 'Site-level attestation binding open firmware, multi-robot witness quorum, and constitutional gate compliance.';
     displayName: 'Site Attestation';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface SiteAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveredPhases: $ObjectMetadata.Link<ConstructionPhaseRecord, true>;
@@ -161,9 +175,15 @@ export interface SiteAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertifiedAt'
+       */
+      certifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,27 @@ export interface SiteAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFirmwareOpen'
+       *   display name: 'OntologyVerificationState'
        */
-      isFirmwareOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotCount'
+       *   display name: 'OpenFirmwareVerified'
        */
-      robotCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      openFirmwareVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteLocation'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryDeterministic'
+       *   display name: 'SiteIdentifier'
        */
-      trajectoryDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      siteIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +250,12 @@ export interface SiteAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WitnessQuorumMet'
+       */
+      witnessQuorumMet: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SiteAttestation';
     status: 'ACTIVE';

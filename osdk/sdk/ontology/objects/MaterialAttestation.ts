@@ -18,15 +18,18 @@ import type {
 export namespace MaterialAttestation {
   export type PropertyKeys =
     | 'attestedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ipfsPin'
-    | 'isCompliant'
     | 'materialName'
-    | 'quantity'
+    | 'memberKeyFingerprint'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourcingAuditPassed'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -41,6 +44,12 @@ export namespace MaterialAttestation {
      *   display name: 'AttestedAt'
      */
     readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace MaterialAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
-     */
-    readonly isCompliant: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MaterialName'
      */
     readonly materialName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'MemberKeyFingerprint'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly memberKeyFingerprint: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcingAuditPassed'
+     */
+    readonly sourcingAuditPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
     strictProps: MaterialAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaterialAttestation';
-    description: 'Sourcing audit record for construction materials including provenance, compliance, and IPFS-pinned evidence.';
+    description: 'Sourcing audit record for construction materials, binding IPFS-pinned evidence and member-held key signatures.';
     displayName: 'Material Attestation';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       phaseRecord: $ObjectMetadata.Link<ConstructionPhaseRecord, false>;
@@ -164,6 +185,12 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestedAt'
        */
       attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
-       */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MaterialName'
        */
       materialName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'MemberKeyFingerprint'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      memberKeyFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcingAuditPassed'
+       */
+      sourcingAuditPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

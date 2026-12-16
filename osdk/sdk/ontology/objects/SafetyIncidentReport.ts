@@ -17,24 +17,39 @@ import type {
 
 export namespace SafetyIncidentReport {
   export type PropertyKeys =
+    | 'affectedPhase'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'incidentType'
-    | 'isResolved'
+    | 'ontologyVerificationState'
     | 'reportedAt'
-    | 'severityScore'
+    | 'repositoryAnchorId'
+    | 'safetyAuditTriggered'
+    | 'severityLevel'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'witnessQuorumMet';
+    | 'validationDigest';
 
   export interface Links {
     readonly phaseRecord: $SingleLinkAccessor<ConstructionPhaseRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AffectedPhase'
+     */
+    readonly affectedPhase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,9 @@ export namespace SafetyIncidentReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +101,21 @@ export namespace SafetyIncidentReport {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafetyAuditTriggered'
+     */
+    readonly safetyAuditTriggered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace SafetyIncidentReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WitnessQuorumMet'
-     */
-    readonly witnessQuorumMet: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
     strictProps: SafetyIncidentReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyIncidentReport';
-    description: 'Record of safety events during construction with witness quorum verification and resolution tracking.';
+    description: 'Record of a safety incident logged during construction, triggering constitutional safety audit gates.';
     displayName: 'Safety Incident Report';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       phaseRecord: $ObjectMetadata.Link<ConstructionPhaseRecord, false>;
@@ -158,6 +179,18 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AffectedPhase'
+       */
+      affectedPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,9 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,21 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafetyAuditTriggered'
+       */
+      safetyAuditTriggered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface SafetyIncidentReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WitnessQuorumMet'
-       */
-      witnessQuorumMet: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SafetyIncidentReport';
     status: 'ACTIVE';

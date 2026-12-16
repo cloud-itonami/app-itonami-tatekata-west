@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logSafetyIncident {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    affectedPhase: {
+      displayName: 'AffectedPhase';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +59,11 @@ export namespace logSafetyIncident {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     reportedAt: {
       displayName: 'ReportedAt';
@@ -59,11 +71,23 @@ export namespace logSafetyIncident {
       nullable: false;
       type: 'timestamp';
     };
-    severityScore: {
-      displayName: 'SeverityScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    safetyAuditTriggered: {
+      displayName: 'SafetyAuditTriggered';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,18 +101,16 @@ export namespace logSafetyIncident {
       nullable: false;
       type: 'string';
     };
-    witnessQuorumMet: {
-      displayName: 'WitnessQuorumMet';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Record a new safety incident with multi-robot witness quorum verification and severity scoring.
+   * Logs a safety incident during construction operations, triggering the constitutional safety audit gate.
    */
   export interface Params {
+    readonly affectedPhase: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,23 +123,25 @@ export namespace logSafetyIncident {
 
     readonly incidentType: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reportedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly severityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly safetyAuditTriggered?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly severityLevel?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly witnessQuorumMet: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new safety incident with multi-robot witness quorum verification and severity scoring.
+     * Logs a safety incident during construction operations, triggering the constitutional safety audit gate.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logSafetyIncident.Params,
@@ -132,29 +156,32 @@ export namespace logSafetyIncident {
 }
 
 /**
- * Record a new safety incident with multi-robot witness quorum verification and severity scoring.
+ * Logs a safety incident during construction operations, triggering the constitutional safety audit gate.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} affectedPhase
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} incidentType
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} reportedAt
- * @param {ActionParam.PrimitiveType<"double">} [severityScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [safetyAuditTriggered]
+ * @param {ActionParam.PrimitiveType<"integer">} [severityLevel]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} witnessQuorumMet
  */
 export interface logSafetyIncident extends ActionDefinition<logSafetyIncident.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logSafetyIncident';
-    description: 'Record a new safety incident with multi-robot witness quorum verification and severity scoring.';
+    description: 'Logs a safety incident during construction operations, triggering the constitutional safety audit gate.';
     displayName: 'Log Safety Incident';
     modifiedEntities: {
       SafetyIncidentReport: {

@@ -14,14 +14,14 @@ export namespace refreshProgressRollup {
     activePhaseCount: {
       displayName: 'ActivePhaseCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    blockerCount: {
-      displayName: 'BlockerCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +53,35 @@ export namespace refreshProgressRollup {
       nullable: false;
       type: 'string';
     };
-    isMurakumoInference: {
-      displayName: 'IsMurakumoInference';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastRefreshedAt: {
+      displayName: 'LastRefreshedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     overallCompletionPercent: {
       displayName: 'OverallCompletionPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rollupDigest: {
+      displayName: 'RollupDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,12 @@ export namespace refreshProgressRollup {
   };
 
   /**
-   * Recalculate aggregate completion metrics across all active phases using Murakumo-only inference.
+   * Recalculates the aggregate progress rollup across all construction phases and updates the integrity digest.
    */
   export interface Params {
-    readonly activePhaseCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly activePhaseCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly blockerCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +115,15 @@ export namespace refreshProgressRollup {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMurakumoInference: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastRefreshedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastUpdated: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly overallCompletionPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rollupDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace refreshProgressRollup {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculate aggregate completion metrics across all active phases using Murakumo-only inference.
+     * Recalculates the aggregate progress rollup across all construction phases and updates the integrity digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshProgressRollup.Params,
@@ -132,29 +148,31 @@ export namespace refreshProgressRollup {
 }
 
 /**
- * Recalculate aggregate completion metrics across all active phases using Murakumo-only inference.
+ * Recalculates the aggregate progress rollup across all construction phases and updates the integrity digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [activePhaseCount]
- * @param {ActionParam.PrimitiveType<"integer">} [blockerCount]
+ * @param {ActionParam.PrimitiveType<"integer">} activePhaseCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMurakumoInference
- * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdated
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastRefreshedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} overallCompletionPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [rollupDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface refreshProgressRollup extends ActionDefinition<refreshProgressRollup.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshProgressRollup';
-    description: 'Recalculate aggregate completion metrics across all active phases using Murakumo-only inference.';
+    description: 'Recalculates the aggregate progress rollup across all construction phases and updates the integrity digest.';
     displayName: 'Refresh Progress Rollup';
     modifiedEntities: {
       ConstructionProgressRecord: {

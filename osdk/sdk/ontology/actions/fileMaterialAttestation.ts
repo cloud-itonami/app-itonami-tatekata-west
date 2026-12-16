@@ -14,8 +14,14 @@ export namespace fileMaterialAttestation {
     attestedAt: {
       displayName: 'AttestedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +59,35 @@ export namespace fileMaterialAttestation {
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     materialName: {
       displayName: 'MaterialName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    quantity: {
-      displayName: 'Quantity';
+    memberKeyFingerprint: {
+      displayName: 'MemberKeyFingerprint';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourcingAuditPassed: {
+      displayName: 'SourcingAuditPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,12 @@ export namespace fileMaterialAttestation {
   };
 
   /**
-   * Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check.
+   * Files a material sourcing attestation with IPFS-pinned site evidence and member-held key signature binding.
    */
   export interface Params {
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace fileMaterialAttestation {
 
     readonly ipfsPin: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant: ActionParam.PrimitiveType<'boolean'>;
-
     readonly materialName: ActionParam.PrimitiveType<'string'>;
 
-    readonly quantity?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly memberKeyFingerprint?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcingAuditPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace fileMaterialAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check.
+     * Files a material sourcing attestation with IPFS-pinned site evidence and member-held key signature binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileMaterialAttestation.Params,
@@ -132,29 +156,32 @@ export namespace fileMaterialAttestation {
 }
 
 /**
- * Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check.
+ * Files a material sourcing attestation with IPFS-pinned site evidence and member-held key signature binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} ipfsPin
- * @param {ActionParam.PrimitiveType<"boolean">} isCompliant
  * @param {ActionParam.PrimitiveType<"string">} materialName
- * @param {ActionParam.PrimitiveType<"integer">} [quantity]
+ * @param {ActionParam.PrimitiveType<"string">} [memberKeyFingerprint]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [sourcingAuditPassed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileMaterialAttestation extends ActionDefinition<fileMaterialAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileMaterialAttestation';
-    description: 'Create or update a material attestation with IPFS-pinned evidence and sourcing audit compliance check.';
+    description: 'Files a material sourcing attestation with IPFS-pinned site evidence and member-held key signature binding.';
     displayName: 'File Material Attestation';
     modifiedEntities: {
       MaterialAttestation: {
